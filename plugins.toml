@@ -1,0 +1,25 @@
+[plugins]
+# Fully-qualified ids ("<author>/<plugin>") that are active.
+enabled = ["jamesfeeder/special-workspaces"]
+auto_update = "all" # "all" | "official" | "none"; background git updates on startup and every 6 hours
+
+# A git source: cached and updated by Noctalia.
+[[plugins.source]]
+name     = "Official"
+kind     = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled  = true
+
+[[plugins.source]]
+name     = "Community"
+kind     = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled  = true
+
+# A path source: an immutable local directory Noctalia treats read-only
+# (no git ops). Ideal for local development or Nix-managed plugins.
+#[[plugins.source]]
+#name     = "my-dev"
+#kind     = "path"
+#location = "~/dev/my-plugins"
+#enabled  = true

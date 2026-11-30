@@ -1,0 +1,144 @@
+[system.monitor]
+enabled = true  # sample CPU, memory, network, load, temperature, GPU VRAM, and disk statistics
+cpu_temp_sensor_path = ""  # exact temp*_input path for CPU temperature override; empty = auto
+cpu_poll_seconds = 2.0  # CPU usage, frequency, temperature, and load average
+gpu_poll_seconds = 2.0  # GPU temperature, usage, and VRAM; probes run only while displayed
+memory_poll_seconds = 2.0  # RAM usage
+network_poll_seconds = 5.0  # network throughput
+disk_poll_seconds = 10.0  # disk usage and swap usage
+cpu_usage_activity_threshold = 50  # %
+cpu_usage_critical_threshold = 90  # %
+cpu_temp_activity_threshold = 60  # °C
+cpu_temp_critical_threshold = 85  # °C
+cpu_freq_activity_threshold = 2.5  # GHz
+cpu_freq_critical_threshold = 4.5  # GHz
+gpu_temp_activity_threshold = 60  # °C
+gpu_temp_critical_threshold = 85  # °C
+gpu_usage_activity_threshold = 50  # %
+gpu_usage_critical_threshold = 95  # %
+gpu_vram_activity_threshold = 50  # %
+gpu_vram_critical_threshold = 90  # %
+ram_pct_activity_threshold = 60  # %
+ram_pct_critical_threshold = 90  # %
+swap_pct_activity_threshold = 20  # %
+swap_pct_critical_threshold = 80  # %
+disk_used_pct_activity_threshold = 80  # %
+disk_used_pct_critical_threshold = 95  # %
+disk_used_activity_threshold = 80  # %
+disk_used_critical_threshold = 95  # %
+disk_free_pct_activity_threshold = 80  # %
+disk_free_pct_critical_threshold = 95  # %
+disk_free_activity_threshold = 80  # %
+disk_free_critical_threshold = 95  # %
+net_rx_activity_threshold = 1  # MB/s
+net_rx_critical_threshold = 50  # MB/s
+net_tx_activity_threshold = 1  # MB/s
+net_tx_critical_threshold = 50  # MB/s
+
+[widget.cpu-pct]
+type = "sysmon"
+stat = "cpu_usage"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = true  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = true  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = ""  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "before"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = false  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = false  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = "󰔄"  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "after"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds
+
+[widget.gpu-pct]
+type = "sysmon"
+stat = "gpu_usage"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = true  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = true  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = ""  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "before"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds
+
+[widget.gpu-temp]
+type = "sysmon"
+stat = "gpu_temp"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = false  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = false  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = "󰔄"  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "after"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds
+
+[widget.ram-pct]
+type = "sysmon"
+stat = "ram_pct"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = true  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = true  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = ""  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "before"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds
+
+[widget.ram-used]
+type = "sysmon"
+stat = "ram_used"  # Which stat to display.
+visualization = "none"  # "gauge", "graph" or "none"
+show_cpu_cores = false  # For stat = "cpu_usage" in gauge mode: replace the single gauge with one small gauge per logical core. Refreshes every second, independent of cpu_poll_seconds
+show_value = true  # Show the current text value
+label_show_units = true  # Include units such as %, GiB, or °C in the text value
+label_min_width = 0.0  # Minimum value width in pixels to prevent resizing as values change. The value is right-aligned within it on top/bottom bars and centered on left/right bars
+show_glyph = false  # Show the stat glyph or custom image
+glyph = ""  # Custom bar glyph name (Noctalia alias, Tabler icon name, or U+ / 0x codepoint). Leave empty to use the glyph for the selected stat
+custom_image = ""  # Path to a custom image displayed instead of the glyph. Leave empty to use the glyph
+custom_image_colorize = false  # When true, tint the custom image with the same dynamic color the glyph would use
+custom_label = ""  # Custom text displayed beside the stat glyph or custom image. It remains visible when show_glyph is false and can be the widget’s only visible content
+glyph_position = "after"  # Place the glyph or custom image and custom label group before or after the value or visualization
+peek = false  # Show only the glyph group and reveal the visualization and value on hover, on the side set by glyph_position
+peek_delay_ms = 100  # Hover time before the visualization and value reveal, from 0 to 2000 ms
+highlight_color = "error"  # olor role (or fixed hex) the value tints toward as the stat rises past its activity/critical thresholds

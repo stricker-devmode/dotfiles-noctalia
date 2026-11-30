@@ -1,0 +1,2 @@
+[widget.notifications]
+hide_when_no_unread = false # Hide the widget when there are no unread notifications

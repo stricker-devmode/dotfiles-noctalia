@@ -1,0 +1,12 @@
+[brightness]
+enable_ddcutil = true  # enables DDC/CI discovery - it does not force every monitor to ddcutil
+ignore_mmids = []  # passes --ignore-mmid to every ddcutil invocation. Run ddcutil --verbose detect to find monitor model id strings.
+minimum_brightness = 0.05  # opt-in floor (default 0.0 = disabled). Any brightness change is clamped to at least this value, and the control center slider cannot go below it - useful to keep the screen from going completely dark
+sync_all_monitors = false  # syncs the brightnesses when one of the display brightnesses change, it does not actively sync them every now and then
+
+# Override
+# [brightness.monitor.eDP-1]
+# backend = "backlight"  # auto | none | backlight | ddcutil
+# backlight_device = "intel_backlight"  # explicit sysfs device name or path
+# scheduled_day_brightness = 0.8  # override [brightness].scheduled_day_brightness for this monitor
+# scheduled_night_brightness = 0.25  # override [brightness].scheduled_night_brightness for this monitor

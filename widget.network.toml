@@ -1,0 +1,7 @@
+[widget.network]
+show_label = true # Show the SSID or interface nme next to the glyph
+glyph_position = "after" # Place the glyph "before" or "after" its label. Peek reveals on the label's side
+peek = true # Show only status glyphs and reveal the enabled labels on hover
+peek_delay_ms = 100 # Hover time before labels reveal, from 0 to 2000 ms
+vpn_status = "both" # VPN indicator mode: "replace" swaps the network glyph for a shield, "both" shows both glyphs, and "hidden" disables the indicator.
+show_vpn_label = true # Show the VPN name when vpn_status is "replace" or "both" and labels are enabled.

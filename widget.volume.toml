@@ -1,0 +1,21 @@
+[widget.volume]
+device = "output" # Audio target: "output" (default sink) or "input" (default source / microphone)
+show_glyph = true # Show the volume glyph or custom image
+glyph = "" # Custom icon glyph for the active state. Leave empty to use the built-in dynamic icons
+mute_glyph = "" # Icon glyph used when muted or at 0% volume. Leave empty to use the built-in mute icon
+effects_profile_glyph = {} # Map EasyEffects profile names to glyph names.
+custom_image = "" # Path to a custom image displayed instead of the active/mute glyphs. Leave empty to use the glyph
+custom_image_colorize = false # When true, tint the custom image with the same color the glyph would use, including mute_color while muted
+show_label = true # Show the volume percentage next to the glyph (horizontal and vertical bars)
+hide_label_when_muted = true # Hide the percentage while the device is muted, leaving only the mute glyph. Requires show_glyph = true
+glyph_position = "after" # Place the glyph "before" or "after" the percentage
+peek = true # Show only the glyph and reveal the percentage on hover
+peek_delay_ms = 100 # Hover time before the percentage reveals, from 0 to 2000
+mute_color = "error" # Color role of hex color fopr the icon and label when muted
+hide_when_inactive = false # (Input only) Hide the microphone widget while no application is capturing audio
+
+[widget.input-volume]
+type = "volume"
+device = "input"
+glyph_position = "after" # Place the glyph "before" or "after" the percentage
+hide_when_inactive = true   # input only: hide when no app is capturing audio

@@ -1,0 +1,7 @@
+[widget.bluetooth]
+show_label = false # Show the connected device name next to the icon
+glyph_position = "after" # Place the icon "before" or "after" the device name
+peek = false # Show only the icon and reveal the device name on hover
+peek_delay_ms = 100 # Hover time before the device name reveals, from 0 to 2000 ms
+hide_when_adapter_off = false # Hide the widget when the adapter is powered off. While hidden, the widget’s right-click power toggle is unavailable; re-enable Bluetooth from the control center.
+hide_wehn_no_connected_device = false # Hide the widget when no Bluetooth device is connected.

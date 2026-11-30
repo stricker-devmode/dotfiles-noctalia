@@ -1,0 +1,8 @@
+[widget.spacer]
+length = 12 # Spacer length in screen pixels
+
+[widget.gap-sysmon]
+type = "spacer"
+length = 7 # Spacer length in screen pixels
+expand = false # Grow into an equal share of the lane’s free space. Start and end lanes only; in the center lane, a capsule group or a full lane it keeps length.
+interactive = false # Spacers are click-through by default. Set true to enable hover/clicks/scrolls (for example as a hidden hot zone with [widget.spacer.actions]).

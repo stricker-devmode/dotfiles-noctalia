@@ -1,0 +1,17 @@
+[widget.tray]
+colorize_icons = false # Tint application icons in the bar and drawer with the shared shell.app_icon_color; symbolic icons retain their widget color.
+hidden = [] # Tray items to hide by id/name/bus/path token
+pinned = [] # Tray items that always stay visible in the bar when drawer = true
+hide_passive = true # Hide items whose StatusNotifierItem status is Passive; set to false for applications that always report Passive
+match_adjacent_spacing = false # Widen inline tray icon gaps to match the visual spacing of neighboring bar widgets (adds capsule padding on top of widget_spacing)
+drawer = false # Replace inline tray icons with a tray button that opens a tray drawer panel
+glyph = "" # Custom drawer or peek glyph; empty selects a chevron pointing toward the drawer or peek reveal
+glyph_position = "after" # Place the drawer button or peek glyph "before" or "after" the tray icons; available with drawer = true or peek = true
+peek = true # Show a tray glyph and reveal inline icons on hover; only available with drawer = false.
+peek_delay_ms = 100 # Hover time before inline icons reveal, from 0 to 2000 ms
+drawer_columns = 5 # Number of tray icons per row in the drawer panel (1 to 5)
+drawer_item_size = 20 # Size of tray icons inside the drawer panel in pixels (8 to 64)
+drawer_background_opacity = 0.85 # Background opacity of the floating drawer panel when detached_panel = true (0.0 to 1.0); defaults to the panel transparency mode
+detached_panel = false # Open the drawer as a floating panel instead of anchoring it to the bar edge.
+icon_override_blacklist = [] # Tray items to exclude from icon_type replacement by id/name/bus/path token; matching items keep their normal icon and attention.
+icon_type = "default" # Show app-provided tray icons (default), desktop entry icons (desktop), or their symbolic variants (symbolic). Matched items no longer show attention or status variants; unmatched or blacklisted items keep their normal icon.

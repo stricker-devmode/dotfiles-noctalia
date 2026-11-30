@@ -1,0 +1,11 @@
+[widget.battery]
+display_mode = "graphic"  # "none" hides the icon, "glyph" shows a glyph icon, and "graphic" draws a rectangular battery shape with an animated fill level.
+show_label = true  # In glyph mode: show the label next to the glyph. In graphic mode: overlay it on the battery body.
+label_content = "percent"  # Label value: "percent", "time" remaining, or power-draw "rate". Available on horizontal bars when labels are enabled.
+glyph_position = "after"  # In glyph mode: place the glyph "before" or "after" the label
+peek = true  # In glyph mode: show only the glyph and reveal the label on hover
+peek_delay_ms = 100  # Hover time before the label reveals, from 0 to 2000 ms
+hide_when_plugged = false  # Hide the widget while connected to AC power
+hide_when_full = false  # Hide the widget when fully charged
+device = "auto"  # UPower device selector. auto monitors the system power-supply battery, or the lowest-charged peripheral when there is none; explicit selectors can target any present battery-capable UPower device.
+warning_color = "error" # Color applied when charge is at or below the matching global/per-device [battery] warning threshold. Ignored while charging.

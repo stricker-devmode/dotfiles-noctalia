@@ -1,0 +1,7 @@
+[widget.brightness]
+show_glyph = true # Show the brightness glyph
+show_label = true # Show the brightness percentage next to the glyph (horizontal and vertical bars)
+glyph_position = "after" # Place the glyph "before" or "after" the percentage
+peek = true # Show only the glyph and reveal the percentage on hover
+peek_delay_ms = 100 # Hover time vefore the percentage reveals, from 0 to 2000 ms
+show_when_unavailable = true # Keep the widget visible with a subdued glyph when this monitor has no brightness control
