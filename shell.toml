@@ -88,7 +88,7 @@ colorize_icons = false  # tint application result icons with shell.app_icon_colo
 layout = "full"  # full | simple
 width = 1100  # full layout: panel width in pixels (560–1100)
 search_position = "bottom"  # full layout: top | bottom; whole launcher toolbar position
-default_view = "recent"  # full layout: recent | pinned | all | categories
+default_view = "all"  # full layout: recent | pinned | all | categories
 categories = true  # simple layout: show the category chip row
 category_icons_only = false  # show category icons without text labels
 show_navigation_labels = true  # full layout: show text labels on the main view tabs
@@ -102,9 +102,17 @@ show_app_actions = false  # include searchable .desktop actions alongside applic
 track_usage = true  # record launcher history for Recent and usage-based sorting
 sort_by_usage = true  # boost frequently used results
 ignore_mouse = false  # ignore mouse hover and clicks inside the launcher
-pinned = []  # ordered desktop entry IDs shown in the Pinned view
+# ordered desktop entry IDs shown in the Pinned view
+pinned = [
+    "firefox",
+    "steam",
+    "io.github.Faugus.faugus-launcher",
+    "org.keepassxc.KeePassXC",
+    "com.discordapp.Discord",
+    "org.strawberrymusicplayer.strawberry"
+]
 fetch_exchange_rates = true  # refresh currency rates from third-party online sources
-provider_prefix = "/"  # common prefix character for provider trigger words (e.g. "/" or ".")
+provider_prefix = "."  # common prefix character for provider trigger words (e.g. "/" or ".")
 auto_paste = "auto"  # off | auto | ctrl_v | ctrl_shift_v | shift_insert (after copy activations)
 
 [shell.launcher.providers.calculator]
@@ -120,7 +128,7 @@ prefix = "emo"  # trigger word (triggers on provider_prefix + trigger, e.g. "/em
 prefix = "pan"  # trigger word for panel search (e.g. "/pan")
 
 [shell.launcher.providers.session]
-prefix = "session"  # trigger word for session actions (e.g. "/session")
+prefix = "sess"  # trigger word for session actions (e.g. "/session")
 global = false  # set true to also include session actions in un-prefixed search
 
 [shell.launcher.providers.wallpaper]
@@ -131,9 +139,9 @@ prefix = "win"  # trigger word for windows (e.g. "/win")
 
 # Plugin launcher providers default to the prefix/global set in their manifest.
 # Override either from config, keyed by the plugin's fully-qualified "<pluginId>:<entry>".
-[shell.launcher.providers."author/my-plugin:search"]
-prefix = "mp"  # overrides the manifest prefix (triggers on "/mp")
-global = true  # overrides the manifest include_in_global_search
+# [shell.launcher.providers."author/my-plugin:search"]
+# prefix = "mp"  # overrides the manifest prefix (triggers on "/mp")
+# global = true  # overrides the manifest include_in_global_search
 
 [shell.launcher.panels]
 ignored = ["polkit", "setup-wizard", "test", "launcher"]  # panel ids the panels provider never lists (default shown)
@@ -143,7 +151,7 @@ ignored = ["polkit", "setup-wizard", "test", "launcher"]  # panel ids the panels
 # `exec` runs with {selection} substituted; without `exec` the line is copied instead.
 [shell.launcher.dmenu.entry.ssh]
 command = "awk '/^Host /{print $2}' ~/.ssh/config"  # one candidate per stdout line
-exec = "foot ssh {selection}"  # {selection} = the chosen line; run detached
+exec = "kitty ssh {selection}"  # {selection} = the chosen line; run detached
 prefix = "ssh"  # trigger word (composed with provider_prefix -> "/ssh"); empty = global only
 glyph = "server"  # optional Tabler glyph shared by every result
 global = false  # true = also surface in unprefixed search
