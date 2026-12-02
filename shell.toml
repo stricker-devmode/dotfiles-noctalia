@@ -116,7 +116,7 @@ provider_prefix = "."  # common prefix character for provider trigger words (e.g
 auto_paste = "auto"  # off | auto | ctrl_v | ctrl_shift_v | shift_insert (after copy activations)
 
 [shell.launcher.providers.calculator]
-prefix = "calc"  # trigger word for calculator expressions (e.g. "/calc")
+prefix = "cal"  # trigger word for calculator expressions (e.g. "/calc")
 global = true  # also show calculator results in un-prefixed search
 
 [shell.launcher.providers.emoji]
@@ -128,11 +128,11 @@ prefix = "emo"  # trigger word (triggers on provider_prefix + trigger, e.g. "/em
 prefix = "pan"  # trigger word for panel search (e.g. "/pan")
 
 [shell.launcher.providers.session]
-prefix = "sess"  # trigger word for session actions (e.g. "/session")
+prefix = "ses"  # trigger word for session actions (e.g. "/session")
 global = false  # set true to also include session actions in un-prefixed search
 
 [shell.launcher.providers.wallpaper]
-prefix = "wall"  # trigger word for wallpaper selector (e.g. "/wall")
+prefix = "wal"  # trigger word for wallpaper selector (e.g. "/wall")
 
 [shell.launcher.providers.windows]
 prefix = "win"  # trigger word for windows (e.g. "/win")
